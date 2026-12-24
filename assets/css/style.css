@@ -1,0 +1,493 @@
+/* BugDetector AI — Global Dark Neon Theme */
+
+/* ── Root variables ─────────────────────────────────────────────────────── */
+:root {
+  --bg:        #070B1D;
+  --bg2:       #0D1330;
+  --sidebar:   #0A1028;
+  --card:      #111A39;
+  --purple:    #8B2CFF;
+  --violet:    #C13BFF;
+  --cyan:      #00D9FF;
+  --magenta:   #FF36C9;
+  --green:     #00E5A0;
+  --amber:     #FFB000;
+  --red:       #FF4444;
+  --text:      #F5F7FF;
+  --text2:     #AAB4D0;
+  --border:    rgba(139,92,246,0.4);
+  --radius:    12px;
+  --radius-sm: 8px;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+html, body, [data-testid="stAppViewContainer"] {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+}
+
+[data-testid="stSidebar"] {
+  background-color: var(--sidebar) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+/* Hide Streamlit's built-in top header bar entirely — it creates unwanted
+   empty space at the top of every page. The sidebar toggle we implement
+   ourselves replaces the native one. */
+[data-testid="stHeader"] {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+
+/* Remove the gap that Streamlit reserves for the hidden header */
+[data-testid="stAppViewContainer"] > section:first-child {
+  padding-top: 0 !important;
+}
+
+/* Also hide the native sidebar collapse arrow Streamlit injects,
+   so only our custom << / >> toggle button is visible */
+[data-testid="stSidebarCollapseButton"],
+[data-testid="collapsedControl"] {
+  display: none !important;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.bd-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.bd-card:hover {
+  border-color: rgba(139,92,246,0.7);
+  transform: translateY(-2px);
+}
+
+/* ── KPI Cards ───────────────────────────────────────────────────────────── */
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  text-align: center;
+}
+.kpi-value {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+}
+.kpi-label {
+  font-size: 0.82rem;
+  color: var(--text2);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.kpi-delta-pos { color: var(--green);  font-size: 0.8rem; }
+.kpi-delta-neg { color: var(--red);    font-size: 0.8rem; }
+
+/* ── Gradient headings ───────────────────────────────────────────────────── */
+.grad-title {
+  background: linear-gradient(135deg, var(--purple), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.grad-title-magenta {
+  background: linear-gradient(135deg, var(--violet), var(--magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Neon buttons ────────────────────────────────────────────────────────── */
+.btn-neon {
+  background: linear-gradient(135deg, var(--purple), var(--violet));
+  color: #fff !important;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 12px rgba(139,44,255,0.4);
+}
+.btn-neon:hover { opacity: 0.88; box-shadow: 0 0 22px rgba(139,44,255,0.7); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--cyan) !important;
+  border: 1px solid var(--cyan);
+  border-radius: var(--radius-sm);
+  padding: 9px 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-outline:hover { background: rgba(0,217,255,0.08); }
+
+/* ── Streamlit button overrides (main content area only) ────────────────── */
+/* Sidebar nav buttons are styled separately in sidebar.py                    */
+
+/* ── Default / inactive state: dark navy ── */
+[data-testid="stMain"] [data-testid="stButton"] > button,
+[data-testid="stMain"] [data-testid="stBaseButton-primary"],
+[data-testid="stMain"] [data-testid="stBaseButton-secondary"],
+[data-testid="stMain"] [data-testid="stDownloadButton"] > button {
+  background: #111A35 !important;
+  color: #E8EAF6 !important;
+  border: 1px solid #292D55 !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transform: translateY(0px) !important;
+  /* Include transform so the lift animates smoothly in both directions */
+  transition: background 0.18s, box-shadow 0.18s, border-color 0.18s,
+              transform 0.18s, color 0.18s !important;
+  cursor: pointer !important;
+}
+
+/* ── Hover: lift + purple glow (all main-area buttons) ── */
+[data-testid="stMain"] [data-testid="stButton"] > button:hover,
+[data-testid="stMain"] [data-testid="stBaseButton-secondary"]:hover,
+[data-testid="stMain"] [data-testid="stDownloadButton"] > button:hover {
+  background: linear-gradient(135deg, #9229F5, var(--violet)) !important;
+  color: #FFFFFF !important;
+  border-color: var(--purple) !important;
+  box-shadow: 0 4px 18px rgba(146,41,245,0.45), 0 0 10px rgba(139,44,255,0.3) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ── Run Analysis (primary type): stronger lift + stronger glow on hover ── */
+[data-testid="stMain"] [data-testid="stBaseButton-primary"]:hover {
+  background: linear-gradient(135deg, #9229F5, var(--violet)) !important;
+  color: #FFFFFF !important;
+  border-color: var(--violet) !important;
+  box-shadow: 0 6px 24px rgba(146,41,245,0.6), 0 0 16px rgba(193,59,255,0.4) !important;
+  transform: translateY(-3px) !important;
+}
+
+/* ── Active / pressed: drop back to baseline, darker purple ── */
+[data-testid="stMain"] [data-testid="stButton"] > button:active,
+[data-testid="stMain"] [data-testid="stBaseButton-primary"]:active,
+[data-testid="stMain"] [data-testid="stBaseButton-secondary"]:active,
+[data-testid="stMain"] [data-testid="stDownloadButton"] > button:active {
+  background: linear-gradient(135deg, #7118CC, #9229F5) !important;
+  color: #FFFFFF !important;
+  border-color: #7118CC !important;
+  box-shadow: 0 1px 8px rgba(113,24,204,0.5) !important;
+  transform: translateY(0px) !important;
+  transition-duration: 0.06s !important;
+}
+
+/* ── Focus-visible: purple outline, return to rest position ── */
+[data-testid="stMain"] [data-testid="stButton"] > button:focus-visible,
+[data-testid="stMain"] [data-testid="stBaseButton-primary"]:focus-visible,
+[data-testid="stMain"] [data-testid="stBaseButton-secondary"]:focus-visible,
+[data-testid="stMain"] [data-testid="stDownloadButton"] > button:focus-visible {
+  outline: 2px solid var(--purple) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(139,44,255,0.25) !important;
+  transform: translateY(0px) !important;
+}
+
+/* ── Disabled state: muted dark navy, no lift, no glow ── */
+[data-testid="stMain"] [data-testid="stButton"] > button:disabled,
+[data-testid="stMain"] [data-testid="stBaseButton-primary"]:disabled,
+[data-testid="stMain"] [data-testid="stBaseButton-secondary"]:disabled,
+[data-testid="stMain"] [data-testid="stDownloadButton"] > button:disabled {
+  background: #0D1225 !important;
+  color: #4A5080 !important;
+  border-color: #1E2240 !important;
+  box-shadow: none !important;
+  transform: translateY(0px) !important;
+  cursor: not-allowed !important;
+  opacity: 0.6 !important;
+}
+
+/* ── Spotlight card effect ───────────────────────────────────────────────── */
+/* Cards with class bd-spotlight-card get a mouse-following radial gradient.   */
+/* inject_spotlight() in reusable_ui.py updates the custom properties.         */
+.bd-spotlight-card {
+  position: relative;
+  overflow: hidden;         /* keeps the glow inside the rounded border */
+  /* CSS custom properties default to off-screen so the glow is invisible
+     until the mouse enters the card */
+  --spotlight-x: -200%;
+  --spotlight-y: -200%;
+  --spotlight-opacity: 0;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.22s !important;
+}
+
+/* The spotlight layer: a pseudo-element positioned on top of the card
+   background but below the card content (z-index handled by stacking order
+   – the pseudo-element is behind normal flow children). */
+.bd-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--spotlight-x) var(--spotlight-y),
+    rgba(139,44,255,0.13) 0%,
+    rgba(193,59,255,0.07) 30%,
+    rgba(0,217,255,0.04) 55%,
+    transparent 75%
+  );
+  opacity: var(--spotlight-opacity);
+  transition: opacity 0.35s ease;
+  pointer-events: none;   /* never intercepts clicks */
+  z-index: 0;
+}
+
+/* Text / icons sit above the spotlight layer */
+.bd-spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* On hover: lift card slightly, strengthen border glow */
+.bd-spotlight-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(139,92,246,0.75) !important;
+  box-shadow: 0 8px 28px rgba(139,44,255,0.18) !important;
+}
+
+/* Amber-border variant — Limitations card keeps its amber border on hover */
+.bd-spotlight-card--amber:hover {
+  border-color: rgba(255,176,0,0.55) !important;
+  box-shadow: 0 8px 28px rgba(255,176,0,0.12) !important;
+}
+/* Amber spotlight tint for the Limitations card */
+.bd-spotlight-card--amber::before {
+  background: radial-gradient(
+    380px circle at var(--spotlight-x) var(--spotlight-y),
+    rgba(255,176,0,0.10) 0%,
+    rgba(255,100,0,0.05) 35%,
+    rgba(139,44,255,0.03) 55%,
+    transparent 75%
+  );
+}
+
+/* ── Dashboard water-glass spotlight variant ─────────────────────────────── */
+/* bd-spotlight-card--water uses a cyan/violet layered gradient that           */
+/* resembles liquid-glass refraction more than the purple home-page spotlight. */
+.bd-spotlight-card--water::before {
+  background: radial-gradient(
+    420px circle at var(--spotlight-x) var(--spotlight-y),
+    rgba(0,217,255,0.09)   0%,
+    rgba(139,44,255,0.07)  28%,
+    rgba(193,59,255,0.04)  48%,
+    rgba(0,217,255,0.02)   62%,
+    transparent            80%
+  );
+}
+/* Water variant hover: cyan-tinted border glow */
+.bd-spotlight-card--water:hover {
+  border-color: rgba(0,217,255,0.5) !important;
+  box-shadow:   0 8px 32px rgba(0,217,255,0.12),
+                0 0   16px rgba(139,44,255,0.1) !important;
+  transform:    translateY(-2px) !important;
+}
+[data-testid="stTabs"] [role="tab"] {
+  color: var(--text2) !important;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+  color: var(--purple) !important;
+  border-bottom-color: var(--purple) !important;
+}
+
+/* ── Code blocks ─────────────────────────────────────────────────────────── */
+.bd-code {
+  background: #0A0E24;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.85rem;
+  color: #C9D1E8;
+  overflow-x: auto;
+  white-space: pre;
+}
+.bd-code .line-num { color: #3A4060; user-select: none; margin-right: 14px; }
+.bd-code .highlight { background: rgba(255,68,68,0.15); border-left: 3px solid var(--red); }
+
+/* ── Severity badges ─────────────────────────────────────────────────────── */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 20px;
+         font-size: 0.75rem; font-weight: 600; }
+.badge-critical { background: rgba(255,68,68,0.2);   color: #FF4444; border: 1px solid #FF4444; }
+.badge-high     { background: rgba(255,140,0,0.2);   color: #FF8C00; border: 1px solid #FF8C00; }
+.badge-medium   { background: rgba(255,176,0,0.2);   color: var(--amber); border: 1px solid var(--amber); }
+.badge-low      { background: rgba(0,229,160,0.15);  color: var(--green); border: 1px solid var(--green); }
+.badge-info     { background: rgba(0,217,255,0.12);  color: var(--cyan);  border: 1px solid var(--cyan); }
+.badge-ok       { background: rgba(0,229,160,0.15);  color: var(--green); border: 1px solid var(--green); }
+.badge-bug      { background: rgba(255,68,68,0.2);   color: #FF4444; border: 1px solid #FF4444; }
+
+/* ── Status indicators ───────────────────────────────────────────────────── */
+.status-completed { color: var(--green);   font-weight: 600; }
+.status-bug       { color: var(--red);     font-weight: 600; }
+.status-nobugs    { color: var(--green);   font-weight: 600; }
+.status-failed    { color: var(--amber);   font-weight: 600; }
+
+/* ── Metric row ──────────────────────────────────────────────────────────── */
+.metric-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.metric-label { color: var(--text2); font-size: 0.88rem; }
+.metric-value { color: var(--text);  font-size: 0.95rem; font-weight: 600; }
+
+/* ── Sidebar nav items ───────────────────────────────────────────────────── */
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: background 0.15s;
+  color: var(--text2);
+}
+.nav-item:hover { background: rgba(139,44,255,0.12); color: var(--text); }
+.nav-item.active {
+  background: rgba(139,44,255,0.25);
+  color: var(--purple);
+  border-left: 3px solid var(--purple);
+}
+
+/* ── Tables ──────────────────────────────────────────────────────────────── */
+.bd-table { width: 100%; border-collapse: collapse; }
+.bd-table th {
+  background: rgba(139,44,255,0.15);
+  color: var(--text2);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.bd-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.bd-table tr:hover td { background: rgba(139,44,255,0.06); }
+
+/* ── Info/warning banners ────────────────────────────────────────────────── */
+.banner-info    { background: rgba(0,217,255,0.08); border-left: 3px solid var(--cyan);
+                  padding: 10px 14px; border-radius: var(--radius-sm); color: var(--text2); }
+.banner-warning { background: rgba(255,176,0,0.08); border-left: 3px solid var(--amber);
+                  padding: 10px 14px; border-radius: var(--radius-sm); color: var(--text2); }
+.banner-success { background: rgba(0,229,160,0.08); border-left: 3px solid var(--green);
+                  padding: 10px 14px; border-radius: var(--radius-sm); color: var(--text2); }
+.banner-error   { background: rgba(255,68,68,0.08); border-left: 3px solid var(--red);
+                  padding: 10px 14px; border-radius: var(--radius-sm); color: var(--text2); }
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+[data-testid="stTextArea"] textarea,
+[data-testid="stTextInput"] input {
+  background: #0A0E24 !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+}
+[data-testid="stSelectbox"] > div > div {
+  background: #0A0E24 !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 4px; }
+
+/* ── Plotly chart backgrounds ────────────────────────────────────────────── */
+.js-plotly-plot .plotly .bg { fill: transparent !important; }
+
+/* ── Cards that contain widgets: reusable_ui.card() ──────────────────────── */
+[class*="st-key-card_"] {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+.fix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.fix-code {
+  background: #0A0E24; border-radius: 6px; padding: 8px; overflow-x: auto;
+  white-space: nowrap; font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+/* Selected / primary buttons in the main area (language choice, Run) */
+[data-testid="stMain"] [data-testid="stButton"] > button[data-testid="stBaseButton-primary"]:not(:disabled) {
+  background: linear-gradient(135deg, #7B22E6, #A52FE0) !important;
+  color: #FFFFFF !important;
+  border-color: var(--violet) !important;
+}
+[data-testid="stMainBlockContainer"] { padding-top: 1rem !important; }
+[class*="st-key-card_report_source"] { padding-bottom: 1.2rem !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE LAYOUT FIX
+   ═══════════════════════════════════════════════════════════════════════════
+
+   Root cause of the blank-gap / overflow problems:
+   • Streamlit's wide layout sets a fixed max-width on stMainBlockContainer
+     (~730 px) and places stMain in a flex row alongside the sidebar.
+   • Previously we also set margin-left + width on stMain, which doubled the
+     offset and created a large blank area next to the sidebar.
+   • The fix: let Streamlit's flexbox handle stMain naturally (it already
+     fills the remaining space when the sidebar width changes). We only need
+     to remove the inner max-width cap and ensure no content overflows.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Remove Streamlit's default inner max-width so content uses full width */
+[data-testid="stMainBlockContainer"] {
+  max-width:   100% !important;
+  width:       100% !important;
+  padding-left:  1.5rem !important;
+  padding-right: 1.5rem !important;
+  box-sizing: border-box !important;
+}
+
+/* 2. The app view container must not clip or scroll horizontally */
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+  overflow-x: hidden !important;
+  min-width: 0 !important;
+}
+
+/* 3. Every Streamlit column must be allowed to shrink below its natural
+      min-content size so columns on narrow viewports don't overflow */
+[data-testid="stHorizontalBlock"] > div,
+[data-testid="column"] {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* 4. Heading inside the hero div: allow wrapping, never overflow */
+[data-testid="stMain"] h1 {
+  word-break:    break-word !important;
+  overflow-wrap: break-word !important;
+  white-space:   normal !important;
+  max-width:     100% !important;
+}
+
+/* 5. All HTML rendered via st.markdown must stay inside its column */
+[data-testid="stMarkdownContainer"],
+[data-testid="stMarkdownContainer"] > div {
+  min-width:  0 !important;
+  max-width:  100% !important;
+  overflow-x: hidden !important;
+  word-break: break-word !important;
+}

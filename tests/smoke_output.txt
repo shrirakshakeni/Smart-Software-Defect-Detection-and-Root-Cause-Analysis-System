@@ -1,0 +1,32 @@
+2026-11-29 01:25:05 [INFO] ml.training - === Starting model training ===
+2026-11-29 01:25:06 [INFO] ml.training - Generating synthetic defect dataset (n=3000) …
+2026-11-29 01:25:10 [INFO] ml.training - Defect model saved: c:\Users\Shriraksha Keni\OneDrive\Desktop\Intelligence Software Bug Detection and Root Cause Analysis System\models\defect_model.joblib  (F1=0.8515)
+2026-11-29 01:25:10 [INFO] ml.training - Generating synthetic log dataset (1800 messages) …
+2026-11-29 01:25:11 [INFO] ml.training - Log classifier  acc=1.000  f1=1.000
+2026-11-29 01:25:11 [INFO] ml.training - Log classifier saved: c:\Users\Shriraksha Keni\OneDrive\Desktop\Intelligence Software Bug Detection and Root Cause Analysis System\models\log_classifier.joblib
+2026-11-29 01:25:11 [INFO] ml.training - === Training complete ===
+2026-11-29 01:25:12 [INFO] ml.loader - Loaded model: defect_model.joblib
+2026-11-29 01:25:12 [INFO] ml.loader - Loaded model: log_classifier.joblib
+2026-11-29 01:25:12 [INFO] ml.loader - Loaded model: tfidf_vectorizer.joblib
+2026-11-29 01:25:14 [INFO] backend.engine - Analysis complete: id=81B7DCB7F800 lang=Python bugs=0 status=No Bugs
+2026-11-29 01:25:15 [INFO] backend.engine - Analysis complete: id=25B17863D019 lang=Python bugs=0 status=No Bugs
+============================================================
+  BugDetector AI -- Smoke Test Results
+============================================================
+  PASS  config  ->  BugDetector AI, languages=['Python', 'Java', 'JavaScript', 'C']
+  PASS  database init  ->  DB tables created/verified
+  PASS  ML model training  ->  models trained
+  PASS  model loading  ->  all 3 models loaded
+  PASS  Python analyzer  ->  0 finding(s), bugs_found=0
+  PASS  Java analyzer  ->  3 finding(s)
+  PASS  JavaScript analyzer  ->  3 finding(s)
+  PASS  C analyzer  ->  1 finding(s)
+  PASS  defect prediction  ->  prob=0.2612 label=Clean
+  PASS  log classifier  ->  top=Null Reference prob=0.9765
+  PASS  fault localisation (Ochiai)  ->  top line=6 ochiai=0.866025
+  PASS  full analysis pipeline  ->  lang=Python bugs=0 status=No Bugs fixes=0
+  PASS  DB persistence round-trip  ->  saved and retrieved id=25B17863D019
+  PASS  dashboard stats  ->  total=1 bugs=0 clean=1
+
+FAILED:
+  FAIL  report generation (JSON/CSV/PDF)  ->  Character "?" at index 0 in text is outside the range of characters supported by the font used: "helvetica". Please consider using a Unicode font.

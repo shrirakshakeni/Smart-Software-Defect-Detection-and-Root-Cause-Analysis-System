@@ -1,0 +1,18 @@
+[server]
+address = "localhost"    # only this computer; remove to allow the local network
+headless = false
+maxUploadSize = 2        # MB; matches MAX_FILE_SIZE_MB in config.py
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[theme]
+base = "dark"
+primaryColor = "#8B2CFF"
+backgroundColor = "#070B1D"
+secondaryBackgroundColor = "#0D1330"
+textColor = "#F5F7FF"
